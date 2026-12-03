@@ -15,8 +15,8 @@ const questions = JSON.parse(await fs.readFile(file, 'utf8'))
 const missing = questions.filter((q) => !Array.isArray(q.targetVector) || !q.targetVector.length)
 if (!missing.length) { console.log('所有题目已有目标向量，无需处理。'); process.exit(0) }
 
-for (let i = 0; i < missing.length; i += 20) {
-  const batch = missing.slice(i, i + 20)
+for (let i = 0; i < missing.length; i += 10) {
+  const batch = missing.slice(i, i + 10)
   const response = await fetch(`${base}/embeddings`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -32,7 +32,7 @@ for (let i = 0; i < missing.length; i += 20) {
     batch[index].targetVector = vector
     batch[index].modelVersion = model
   })
-  console.log(`已处理 ${Math.min(i + 20, missing.length)}/${missing.length}`)
+  console.log(`已处理 ${Math.min(i + 10, missing.length)}/${missing.length}`)
 }
 await fs.writeFile(file, `${JSON.stringify(questions, null, 2)}\n`)
 console.log(`已写入目标向量：${file}`)

@@ -18,6 +18,8 @@ for (const [idx, q] of (data || []).entries()) {
   if (!Array.isArray(q.hints) || q.hints.length !== 7) { errors.push(`${where}必须有7个提示词`); continue; }
   const levels = q.hints.map((h) => h.targetPercent);
   if (levels.some((v,i) => v !== expectedLevels[i])) errors.push(`${where}提示词梯度应为 ${expectedLevels.join('/')}，实际 ${levels.join('/')}`);
+  const actualScores = q.hints.map((h) => h.score).filter((v) => v !== undefined);
+  if (actualScores.length && (actualScores.some((v) => !Number.isFinite(v) || v < 0 || v > 99) || actualScores.some((v, i) => i > 0 && v < actualScores[i - 1]))) errors.push(`${where}真实模型提示分数必须在0-99且递增`);
   if (q.hints.some(h => !h.word || typeof h.word !== 'string')) errors.push(`${where}存在空提示词`);
   const forbidden = [q.answer, ...(q.synonyms || [])].filter(Boolean).map(s => s.toLowerCase());
   for (const h of q.hints) {

@@ -205,7 +205,7 @@ export async function startGame() {
     questionId: question.id,
     answer: question.answer,
     synonyms: question.synonyms || [],
-    hints: (question.hints || []).slice(0, 7).map((hint, index) => ({ word: hint.word, score: Number(hint.targetPercent ?? HINT_LEVELS[index]) })),
+    hints: (question.hints || []).slice(0, 7).map((hint, index) => ({ word: hint.word, score: Number(hint.score ?? hint.targetPercent ?? HINT_LEVELS[index]), targetPercent: Number(hint.targetPercent ?? HINT_LEVELS[index]), rawCosine: hint.rawCosine })),
     tipCount: 2,
     history: [],
     remainingGuesses: MAX_GUESSES,
