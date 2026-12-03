@@ -20,7 +20,7 @@ for (let i = 0; i < missing.length; i += 10) {
   const response = await fetch(`${base}/embeddings`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, input: batch.map((q) => ({ text: q.answer })) }),
+    body: JSON.stringify({ model, input: batch.map((q) => q.answer) }),
   })
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(payload?.message || payload?.error?.message || `Embedding 请求失败（${response.status}）`)
