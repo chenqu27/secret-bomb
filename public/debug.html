@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>密语炸弹 · 评分调试</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif;color:#f6f3ff;background:#080a17}*{box-sizing:border-box}body{margin:0;padding:32px 18px}.wrap{max-width:860px;margin:auto}.card{background:#15172b;border:1px solid #343652;border-radius:18px;padding:24px;box-shadow:0 18px 50px #0004}h1{margin:0 0 8px}p{color:#a0a1b8;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:20px}label{display:block;color:#aaaac0;font-size:12px;margin:0 0 7px}input,textarea{width:100%;border:1px solid #3c3e5d;background:#0e1021;color:#fff;border-radius:10px;padding:11px;font:inherit}textarea{min-height:150px;resize:vertical}button{margin-top:16px;border:0;border-radius:10px;padding:11px 18px;color:#fff;background:linear-gradient(110deg,#8956eb,#d35cb0);font-weight:700;cursor:pointer}button:disabled{opacity:.6}.meta{margin:20px 0 10px;color:#9d9fb7;font-size:13px}.error{color:#ffb7b7}.result{width:100%;border-collapse:collapse;font-size:13px}.result th,.result td{text-align:left;padding:10px;border-bottom:1px solid #292b45}.result th{color:#8ddde0;font-size:11px;text-transform:uppercase}.export{background:#2a2c46;margin-left:8px}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<h1>语义评分调试台</h1><p>仅限本地或授权环境。输入目标词和测试词，查看真实 Embedding 余弦相似度与游戏分数映射。</p>
+<div class="grid"><div><label for="target">目标关键词</label><input id="target" placeholder="例如：太阳" /></div><div><label for="words">测试词（每行一个）</label><textarea id="words" placeholder="天空\n温暖\n月亮\n汽车"></textarea></div></div>
+<button id="run">开始评分</button><button id="export" class="export" disabled>导出 CSV</button><div id="meta" class="meta"></div><div id="out"></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id), run=$('run'), exportBtn=$('export'), meta=$('meta'), out=$('out'); let latest=[];
+run.onclick=async()=>{const target=$('target').value.trim(),words=$('words').value.split(/\n|,|，/).map(s=>s.trim()).filter(Boolean);if(!target||!words.length){meta.textContent='请输入目标词和至少一个测试词';return}run.disabled=true;meta.textContent='正在调用评分接口…';out.innerHTML='';try{const r=await fetch('/api/debug/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({target,words})});const j=await r.json();if(!r.ok)throw new Error(j.message||'请求失败');latest=j.results||[];meta.textContent=`模型 ${j.model} · ${j.elapsedMs} ms · 评分规则 ${j.scoring.version}`;out.innerHTML='<table class="result"><thead><tr><th>词语</th><th>余弦相似度</th><th>游戏相关度</th></tr></thead><tbody>'+latest.map(x=>`<tr><td>${x.word}</td><td>${x.rawCosine}</td><td>${x.score}%</td></tr>`).join('')+'</tbody></table>';exportBtn.disabled=false}catch(e){meta.className='meta error';meta.textContent=e.message}finally{run.disabled=false}};
+exportBtn.onclick=()=>{const csv='word,rawCosine,score\n'+latest.map(x=>[x.word,x.rawCosine,x.score].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='semantic-score.csv';a.click();URL.revokeObjectURL(a.href)};
+</script>
+</body></html>

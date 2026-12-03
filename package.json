@@ -1,0 +1,26 @@
+{
+  "name": "secret-bomb",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "validate:data": "node scripts/validate-dataset.mjs",
+    "generate:data": "node scripts/generate-dataset.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "precompute:embeddings": "node scripts/precompute-embeddings.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
+  }
+}

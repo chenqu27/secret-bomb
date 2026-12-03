@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "CN-001",
+    "answer": "太阳",
+    "synonyms": [
+      "日头"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "天空",
+        "targetPercent": 10
+      },
+      {
+        "word": "光明",
+        "targetPercent": 10
+      },
+      {
+        "word": "温暖",
+        "targetPercent": 25
+      },
+      {
+        "word": "白昼",
+        "targetPercent": 40
+      },
+      {
+        "word": "能量",
+        "targetPercent": 55
+      },
+      {
+        "word": "恒星",
+        "targetPercent": 70
+      },
+      {
+        "word": "光球",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-002",
+    "answer": "月亮",
+    "synonyms": [
+      "月球"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "夜空",
+        "targetPercent": 10
+      },
+      {
+        "word": "圆盘",
+        "targetPercent": 10
+      },
+      {
+        "word": "清辉",
+        "targetPercent": 25
+      },
+      {
+        "word": "潮汐",
+        "targetPercent": 40
+      },
+      {
+        "word": "卫星",
+        "targetPercent": 55
+      },
+      {
+        "word": "阴晴圆缺",
+        "targetPercent": 70
+      },
+      {
+        "word": "天体",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-003",
+    "answer": "彩虹",
+    "synonyms": [
+      "虹"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "雨后",
+        "targetPercent": 10
+      },
+      {
+        "word": "天空",
+        "targetPercent": 10
+      },
+      {
+        "word": "色彩",
+        "targetPercent": 25
+      },
+      {
+        "word": "弧线",
+        "targetPercent": 40
+      },
+      {
+        "word": "阳光",
+        "targetPercent": 55
+      },
+      {
+        "word": "七彩",
+        "targetPercent": 70
+      },
+      {
+        "word": "光谱",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-004",
+    "answer": "下雨",
+    "synonyms": [
+      "降雨",
+      "雨"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "天气",
+        "targetPercent": 10
+      },
+      {
+        "word": "水滴",
+        "targetPercent": 10
+      },
+      {
+        "word": "湿润",
+        "targetPercent": 25
+      },
+      {
+        "word": "云层",
+        "targetPercent": 40
+      },
+      {
+        "word": "伞具",
+        "targetPercent": 55
+      },
+      {
+        "word": "雷声",
+        "targetPercent": 70
+      },
+      {
+        "word": "降水",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-005",
+    "answer": "雪",
+    "synonyms": [
+      "下雪"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "冬季",
+        "targetPercent": 10
+      },
+      {
+        "word": "白色",
+        "targetPercent": 10
+      },
+      {
+        "word": "寒冷",
+        "targetPercent": 25
+      },
+      {
+        "word": "飘落",
+        "targetPercent": 40
+      },
+      {
+        "word": "冰晶",
+        "targetPercent": 55
+      },
+      {
+        "word": "积雪",
+        "targetPercent": 70
+      },
+      {
+        "word": "降雪",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-006",
+    "answer": "风",
+    "synonyms": [
+      "风力"
+    ],
+    "category": "自然现象",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "空气",
+        "targetPercent": 10
+      },
+      {
+        "word": "吹拂",
+        "targetPercent": 10
+      },
+      {
+        "word": "凉爽",
+        "targetPercent": 25
+      },
+      {
+        "word": "方向",
+        "targetPercent": 40
+      },
+      {
+        "word": "气流",
+        "targetPercent": 55
+      },
+      {
+        "word": "无形",
+        "targetPercent": 70
+      },
+      {
+        "word": "风速",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-007",
+    "answer": "雷电",
+    "synonyms": [
+      "闪电"
+    ],
+    "category": "自然现象",
+    "difficulty": "medium",
+    "hints": [
+      {
+        "word": "乌云",
+        "targetPercent": 10
+      },
+      {
+        "word": "暴雨",
+        "targetPercent": 10
+      },
+      {
+        "word": "声响",
+        "targetPercent": 25
+      },
+      {
+        "word": "天空",
+        "targetPercent": 40
+      },
+      {
+        "word": "放电",
+        "targetPercent": 55
+      },
+      {
+        "word": "霹雳",
+        "targetPercent": 70
+      },
+      {
+        "word": "电光",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-008",
+    "answer": "地震",
+    "synonyms": [
+      "地动"
+    ],
+    "category": "自然现象",
+    "difficulty": "medium",
+    "hints": [
+      {
+        "word": "地面",
+        "targetPercent": 10
+      },
+      {
+        "word": "震动",
+        "targetPercent": 10
+      },
+      {
+        "word": "房屋",
+        "targetPercent": 25
+      },
+      {
+        "word": "预警",
+        "targetPercent": 40
+      },
+      {
+        "word": "断层",
+        "targetPercent": 55
+      },
+      {
+        "word": "余震",
+        "targetPercent": 70
+      },
+      {
+        "word": "震源",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-009",
+    "answer": "海啸",
+    "synonyms": [
+      "海浪灾害"
+    ],
+    "category": "自然现象",
+    "difficulty": "medium",
+    "hints": [
+      {
+        "word": "海边",
+        "targetPercent": 10
+      },
+      {
+        "word": "巨浪",
+        "targetPercent": 10
+      },
+      {
+        "word": "灾害",
+        "targetPercent": 25
+      },
+      {
+        "word": "海水",
+        "targetPercent": 40
+      },
+      {
+        "word": "沿岸",
+        "targetPercent": 55
+      },
+      {
+        "word": "地震",
+        "targetPercent": 70
+      },
+      {
+        "word": "冲击",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-010",
+    "answer": "火山",
+    "synonyms": [
+      "火山口"
+    ],
+    "category": "自然现象",
+    "difficulty": "medium",
+    "hints": [
+      {
+        "word": "山体",
+        "targetPercent": 10
+      },
+      {
+        "word": "岩浆",
+        "targetPercent": 10
+      },
+      {
+        "word": "喷发",
+        "targetPercent": 25
+      },
+      {
+        "word": "烟雾",
+        "targetPercent": 40
+      },
+      {
+        "word": "地质",
+        "targetPercent": 55
+      },
+      {
+        "word": "熔岩",
+        "targetPercent": 70
+      },
+      {
+        "word": "火山灰",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-011",
+    "answer": "猫",
+    "synonyms": [
+      "猫咪"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "宠物",
+        "targetPercent": 10
+      },
+      {
+        "word": "柔软",
+        "targetPercent": 10
+      },
+      {
+        "word": "胡须",
+        "targetPercent": 25
+      },
+      {
+        "word": "喵叫",
+        "targetPercent": 40
+      },
+      {
+        "word": "爪子",
+        "targetPercent": 55
+      },
+      {
+        "word": "捕鼠",
+        "targetPercent": 70
+      },
+      {
+        "word": "家养",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-012",
+    "answer": "狗",
+    "synonyms": [
+      "犬"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "宠物",
+        "targetPercent": 10
+      },
+      {
+        "word": "忠诚",
+        "targetPercent": 10
+      },
+      {
+        "word": "叫声",
+        "targetPercent": 25
+      },
+      {
+        "word": "尾巴",
+        "targetPercent": 40
+      },
+      {
+        "word": "散步",
+        "targetPercent": 55
+      },
+      {
+        "word": "看家",
+        "targetPercent": 70
+      },
+      {
+        "word": "嗅觉",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-013",
+    "answer": "大象",
+    "synonyms": [
+      "象"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "陆地",
+        "targetPercent": 10
+      },
+      {
+        "word": "庞大",
+        "targetPercent": 10
+      },
+      {
+        "word": "长鼻",
+        "targetPercent": 25
+      },
+      {
+        "word": "耳朵",
+        "targetPercent": 40
+      },
+      {
+        "word": "象牙",
+        "targetPercent": 55
+      },
+      {
+        "word": "草食",
+        "targetPercent": 70
+      },
+      {
+        "word": "哺乳",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-014",
+    "answer": "长颈鹿",
+    "synonyms": [
+      "麒麟鹿"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "草原",
+        "targetPercent": 10
+      },
+      {
+        "word": "高大",
+        "targetPercent": 10
+      },
+      {
+        "word": "斑纹",
+        "targetPercent": 25
+      },
+      {
+        "word": "脖子",
+        "targetPercent": 40
+      },
+      {
+        "word": "树叶",
+        "targetPercent": 55
+      },
+      {
+        "word": "非洲",
+        "targetPercent": 70
+      },
+      {
+        "word": "蹄类",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-015",
+    "answer": "熊猫",
+    "synonyms": [
+      "大熊猫"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "黑白",
+        "targetPercent": 10
+      },
+      {
+        "word": "竹子",
+        "targetPercent": 10
+      },
+      {
+        "word": "四川",
+        "targetPercent": 25
+      },
+      {
+        "word": "圆脸",
+        "targetPercent": 40
+      },
+      {
+        "word": "国宝",
+        "targetPercent": 55
+      },
+      {
+        "word": "哺乳",
+        "targetPercent": 70
+      },
+      {
+        "word": "保护动物",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-016",
+    "answer": "企鹅",
+    "synonyms": [
+      "企鹅鸟"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "南极",
+        "targetPercent": 10
+      },
+      {
+        "word": "黑白",
+        "targetPercent": 10
+      },
+      {
+        "word": "冰雪",
+        "targetPercent": 25
+      },
+      {
+        "word": "游泳",
+        "targetPercent": 40
+      },
+      {
+        "word": "翅膀",
+        "targetPercent": 55
+      },
+      {
+        "word": "群居",
+        "targetPercent": 70
+      },
+      {
+        "word": "极地",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-017",
+    "answer": "海豚",
+    "synonyms": [
+      "海豚鱼"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "海洋",
+        "targetPercent": 10
+      },
+      {
+        "word": "聪明",
+        "targetPercent": 10
+      },
+      {
+        "word": "跃出",
+        "targetPercent": 25
+      },
+      {
+        "word": "声呐",
+        "targetPercent": 40
+      },
+      {
+        "word": "群游",
+        "targetPercent": 55
+      },
+      {
+        "word": "鳍",
+        "targetPercent": 70
+      },
+      {
+        "word": "哺乳",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-018",
+    "answer": "蝴蝶",
+    "synonyms": [
+      "彩蝶"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "花朵",
+        "targetPercent": 10
+      },
+      {
+        "word": "翅膀",
+        "targetPercent": 10
+      },
+      {
+        "word": "昆虫",
+        "targetPercent": 25
+      },
+      {
+        "word": "飞舞",
+        "targetPercent": 40
+      },
+      {
+        "word": "鳞粉",
+        "targetPercent": 55
+      },
+      {
+        "word": "蜕变",
+        "targetPercent": 70
+      },
+      {
+        "word": "触角",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-019",
+    "answer": "蜜蜂",
+    "synonyms": [
+      "蜂"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "花粉",
+        "targetPercent": 10
+      },
+      {
+        "word": "蜂蜜",
+        "targetPercent": 10
+      },
+      {
+        "word": "昆虫",
+        "targetPercent": 25
+      },
+      {
+        "word": "蜂巢",
+        "targetPercent": 40
+      },
+      {
+        "word": "采集",
+        "targetPercent": 55
+      },
+      {
+        "word": "群体",
+        "targetPercent": 70
+      },
+      {
+        "word": "螫针",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-020",
+    "answer": "金鱼",
+    "synonyms": [
+      "观赏鱼"
+    ],
+    "category": "动物",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "水族箱",
+        "targetPercent": 10
+      },
+      {
+        "word": "红色",
+        "targetPercent": 10
+      },
+      {
+        "word": "鱼鳍",
+        "targetPercent": 25
+      },
+      {
+        "word": "游动",
+        "targetPercent": 40
+      },
+      {
+        "word": "鳞片",
+        "targetPercent": 55
+      },
+      {
+        "word": "饲养",
+        "targetPercent": 70
+      },
+      {
+        "word": "淡水",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-021",
+    "answer": "火锅",
+    "synonyms": [
+      "涮锅"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "聚餐",
+        "targetPercent": 10
+      },
+      {
+        "word": "热气",
+        "targetPercent": 10
+      },
+      {
+        "word": "汤底",
+        "targetPercent": 25
+      },
+      {
+        "word": "筷子",
+        "targetPercent": 40
+      },
+      {
+        "word": "涮煮",
+        "targetPercent": 55
+      },
+      {
+        "word": "辣味",
+        "targetPercent": 70
+      },
+      {
+        "word": "锅具",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-022",
+    "answer": "饺子",
+    "synonyms": [
+      "水饺"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "面皮",
+        "targetPercent": 10
+      },
+      {
+        "word": "馅料",
+        "targetPercent": 10
+      },
+      {
+        "word": "春节",
+        "targetPercent": 25
+      },
+      {
+        "word": "包裹",
+        "targetPercent": 40
+      },
+      {
+        "word": "蒸煮",
+        "targetPercent": 55
+      },
+      {
+        "word": "蘸料",
+        "targetPercent": 70
+      },
+      {
+        "word": "团圆",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-023",
+    "answer": "面条",
+    "synonyms": [
+      "面食"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "小麦",
+        "targetPercent": 10
+      },
+      {
+        "word": "长条",
+        "targetPercent": 10
+      },
+      {
+        "word": "碗装",
+        "targetPercent": 25
+      },
+      {
+        "word": "汤汁",
+        "targetPercent": 40
+      },
+      {
+        "word": "筷子",
+        "targetPercent": 55
+      },
+      {
+        "word": "煮熟",
+        "targetPercent": 70
+      },
+      {
+        "word": "主食",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-024",
+    "answer": "米饭",
+    "synonyms": [
+      "白饭"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "米粒",
+        "targetPercent": 10
+      },
+      {
+        "word": "主食",
+        "targetPercent": 10
+      },
+      {
+        "word": "蒸熟",
+        "targetPercent": 25
+      },
+      {
+        "word": "电饭煲",
+        "targetPercent": 40
+      },
+      {
+        "word": "稻谷",
+        "targetPercent": 55
+      },
+      {
+        "word": "餐桌",
+        "targetPercent": 70
+      },
+      {
+        "word": "谷物",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-025",
+    "answer": "汉堡",
+    "synonyms": [
+      "汉堡包"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "面包",
+        "targetPercent": 10
+      },
+      {
+        "word": "夹层",
+        "targetPercent": 10
+      },
+      {
+        "word": "快餐",
+        "targetPercent": 25
+      },
+      {
+        "word": "牛肉饼",
+        "targetPercent": 40
+      },
+      {
+        "word": "芝士",
+        "targetPercent": 55
+      },
+      {
+        "word": "餐厅",
+        "targetPercent": 70
+      },
+      {
+        "word": "薯条",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-026",
+    "answer": "披萨",
+    "synonyms": [
+      "比萨饼"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "面饼",
+        "targetPercent": 10
+      },
+      {
+        "word": "芝士",
+        "targetPercent": 10
+      },
+      {
+        "word": "烘烤",
+        "targetPercent": 25
+      },
+      {
+        "word": "番茄",
+        "targetPercent": 40
+      },
+      {
+        "word": "切片",
+        "targetPercent": 55
+      },
+      {
+        "word": "意式",
+        "targetPercent": 70
+      },
+      {
+        "word": "配料",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-027",
+    "answer": "蛋糕",
+    "synonyms": [
+      "糕点"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "甜点",
+        "targetPercent": 10
+      },
+      {
+        "word": "奶油",
+        "targetPercent": 10
+      },
+      {
+        "word": "生日",
+        "targetPercent": 25
+      },
+      {
+        "word": "烘焙",
+        "targetPercent": 40
+      },
+      {
+        "word": "切块",
+        "targetPercent": 55
+      },
+      {
+        "word": "面粉",
+        "targetPercent": 70
+      },
+      {
+        "word": "糖霜",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-028",
+    "answer": "冰淇淋",
+    "synonyms": [
+      "雪糕"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "冷饮",
+        "targetPercent": 10
+      },
+      {
+        "word": "甜味",
+        "targetPercent": 10
+      },
+      {
+        "word": "夏天",
+        "targetPercent": 25
+      },
+      {
+        "word": "奶油",
+        "targetPercent": 40
+      },
+      {
+        "word": "融化",
+        "targetPercent": 55
+      },
+      {
+        "word": "冰柜",
+        "targetPercent": 70
+      },
+      {
+        "word": "勺子",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-029",
+    "answer": "咖啡",
+    "synonyms": [
+      "咖啡饮料"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "饮品",
+        "targetPercent": 10
+      },
+      {
+        "word": "苦味",
+        "targetPercent": 10
+      },
+      {
+        "word": "提神",
+        "targetPercent": 25
+      },
+      {
+        "word": "豆子",
+        "targetPercent": 40
+      },
+      {
+        "word": "杯子",
+        "targetPercent": 55
+      },
+      {
+        "word": "烘焙",
+        "targetPercent": 70
+      },
+      {
+        "word": "香气",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-030",
+    "answer": "茶",
+    "synonyms": [
+      "茶水"
+    ],
+    "category": "美食",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "饮品",
+        "targetPercent": 10
+      },
+      {
+        "word": "叶子",
+        "targetPercent": 10
+      },
+      {
+        "word": "热水",
+        "targetPercent": 25
+      },
+      {
+        "word": "茶壶",
+        "targetPercent": 40
+      },
+      {
+        "word": "清香",
+        "targetPercent": 55
+      },
+      {
+        "word": "冲泡",
+        "targetPercent": 70
+      },
+      {
+        "word": "茶叶",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-031",
+    "answer": "自行车",
+    "synonyms": [
+      "单车"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "骑行",
+        "targetPercent": 10
+      },
+      {
+        "word": "车轮",
+        "targetPercent": 10
+      },
+      {
+        "word": "脚踏",
+        "targetPercent": 25
+      },
+      {
+        "word": "道路",
+        "targetPercent": 40
+      },
+      {
+        "word": "两轮",
+        "targetPercent": 55
+      },
+      {
+        "word": "车把",
+        "targetPercent": 70
+      },
+      {
+        "word": "通勤",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-032",
+    "answer": "汽车",
+    "synonyms": [
+      "轿车"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "道路",
+        "targetPercent": 10
+      },
+      {
+        "word": "驾驶",
+        "targetPercent": 10
+      },
+      {
+        "word": "四轮",
+        "targetPercent": 25
+      },
+      {
+        "word": "方向盘",
+        "targetPercent": 40
+      },
+      {
+        "word": "座椅",
+        "targetPercent": 55
+      },
+      {
+        "word": "发动机",
+        "targetPercent": 70
+      },
+      {
+        "word": "燃油",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-033",
+    "answer": "公交车",
+    "synonyms": [
+      "公共汽车"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "城市",
+        "targetPercent": 10
+      },
+      {
+        "word": "站点",
+        "targetPercent": 10
+      },
+      {
+        "word": "乘客",
+        "targetPercent": 25
+      },
+      {
+        "word": "车票",
+        "targetPercent": 40
+      },
+      {
+        "word": "线路",
+        "targetPercent": 55
+      },
+      {
+        "word": "通勤",
+        "targetPercent": 70
+      },
+      {
+        "word": "公共交通",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-034",
+    "answer": "地铁",
+    "synonyms": [
+      "城市轨道"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "地下",
+        "targetPercent": 10
+      },
+      {
+        "word": "车站",
+        "targetPercent": 10
+      },
+      {
+        "word": "轨道",
+        "targetPercent": 25
+      },
+      {
+        "word": "通勤",
+        "targetPercent": 40
+      },
+      {
+        "word": "刷卡",
+        "targetPercent": 55
+      },
+      {
+        "word": "列车",
+        "targetPercent": 70
+      },
+      {
+        "word": "城市",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-035",
+    "answer": "飞机",
+    "synonyms": [
+      "航空器"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "机场",
+        "targetPercent": 10
+      },
+      {
+        "word": "天空",
+        "targetPercent": 10
+      },
+      {
+        "word": "飞行",
+        "targetPercent": 25
+      },
+      {
+        "word": "机翼",
+        "targetPercent": 40
+      },
+      {
+        "word": "航班",
+        "targetPercent": 55
+      },
+      {
+        "word": "起飞",
+        "targetPercent": 70
+      },
+      {
+        "word": "云层",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-036",
+    "answer": "火车",
+    "synonyms": [
+      "列车"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "铁路",
+        "targetPercent": 10
+      },
+      {
+        "word": "车站",
+        "targetPercent": 10
+      },
+      {
+        "word": "车厢",
+        "targetPercent": 25
+      },
+      {
+        "word": "轨道",
+        "targetPercent": 40
+      },
+      {
+        "word": "乘客",
+        "targetPercent": 55
+      },
+      {
+        "word": "长途",
+        "targetPercent": 70
+      },
+      {
+        "word": "鸣笛",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-037",
+    "answer": "轮船",
+    "synonyms": [
+      "船只"
+    ],
+    "category": "交通工具",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "水面",
+        "targetPercent": 10
+      },
+      {
+        "word": "港口",
+        "targetPercent": 10
+      },
+      {
+        "word": "航行",
+        "targetPercent": 25
+      },
+      {
+        "word": "甲板",
+        "targetPercent": 40
+      },
+      {
+        "word": "船舱",
+        "targetPercent": 55
+      },
+      {
+        "word": "海运",
+        "targetPercent": 70
+      },
+      {
+        "word": "锚",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-038",
+    "answer": "电梯",
+    "synonyms": [
+      "升降机"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "楼层",
+        "targetPercent": 10
+      },
+      {
+        "word": "按钮",
+        "targetPercent": 10
+      },
+      {
+        "word": "上下",
+        "targetPercent": 25
+      },
+      {
+        "word": "轿厢",
+        "targetPercent": 40
+      },
+      {
+        "word": "大楼",
+        "targetPercent": 55
+      },
+      {
+        "word": "门",
+        "targetPercent": 70
+      },
+      {
+        "word": "载人",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-039",
+    "answer": "冰箱",
+    "synonyms": [
+      "电冰箱"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "厨房",
+        "targetPercent": 10
+      },
+      {
+        "word": "冷藏",
+        "targetPercent": 10
+      },
+      {
+        "word": "食物",
+        "targetPercent": 25
+      },
+      {
+        "word": "保鲜",
+        "targetPercent": 40
+      },
+      {
+        "word": "冷冻",
+        "targetPercent": 55
+      },
+      {
+        "word": "家电",
+        "targetPercent": 70
+      },
+      {
+        "word": "温度",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-040",
+    "answer": "沙发",
+    "synonyms": [
+      "长沙发"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "客厅",
+        "targetPercent": 10
+      },
+      {
+        "word": "坐具",
+        "targetPercent": 10
+      },
+      {
+        "word": "柔软",
+        "targetPercent": 25
+      },
+      {
+        "word": "靠垫",
+        "targetPercent": 40
+      },
+      {
+        "word": "休息",
+        "targetPercent": 55
+      },
+      {
+        "word": "家具",
+        "targetPercent": 70
+      },
+      {
+        "word": "靠背",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-041",
+    "answer": "台灯",
+    "synonyms": [
+      "桌灯"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "照明",
+        "targetPercent": 10
+      },
+      {
+        "word": "桌面",
+        "targetPercent": 10
+      },
+      {
+        "word": "灯光",
+        "targetPercent": 25
+      },
+      {
+        "word": "阅读",
+        "targetPercent": 40
+      },
+      {
+        "word": "开关",
+        "targetPercent": 55
+      },
+      {
+        "word": "灯罩",
+        "targetPercent": 70
+      },
+      {
+        "word": "电源",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-042",
+    "answer": "雨伞",
+    "synonyms": [
+      "伞"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "雨天",
+        "targetPercent": 10
+      },
+      {
+        "word": "遮挡",
+        "targetPercent": 10
+      },
+      {
+        "word": "手柄",
+        "targetPercent": 25
+      },
+      {
+        "word": "折叠",
+        "targetPercent": 40
+      },
+      {
+        "word": "防水",
+        "targetPercent": 55
+      },
+      {
+        "word": "出门",
+        "targetPercent": 70
+      },
+      {
+        "word": "伞面",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-043",
+    "answer": "钥匙",
+    "synonyms": [
+      "门钥匙"
+    ],
+    "category": "家居用品",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "开门",
+        "targetPercent": 10
+      },
+      {
+        "word": "金属",
+        "targetPercent": 10
+      },
+      {
+        "word": "锁具",
+        "targetPercent": 25
+      },
+      {
+        "word": "随身",
+        "targetPercent": 40
+      },
+      {
+        "word": "钥匙扣",
+        "targetPercent": 55
+      },
+      {
+        "word": "房门",
+        "targetPercent": 70
+      },
+      {
+        "word": "齿形",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-044",
+    "answer": "医生",
+    "synonyms": [
+      "医师"
+    ],
+    "category": "职业",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "医院",
+        "targetPercent": 10
+      },
+      {
+        "word": "看病",
+        "targetPercent": 10
+      },
+      {
+        "word": "白大褂",
+        "targetPercent": 25
+      },
+      {
+        "word": "诊断",
+        "targetPercent": 40
+      },
+      {
+        "word": "患者",
+        "targetPercent": 55
+      },
+      {
+        "word": "药物",
+        "targetPercent": 70
+      },
+      {
+        "word": "健康",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-045",
+    "answer": "老师",
+    "synonyms": [
+      "教师"
+    ],
+    "category": "职业",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "学校",
+        "targetPercent": 10
+      },
+      {
+        "word": "课堂",
+        "targetPercent": 10
+      },
+      {
+        "word": "学生",
+        "targetPercent": 25
+      },
+      {
+        "word": "讲课",
+        "targetPercent": 40
+      },
+      {
+        "word": "黑板",
+        "targetPercent": 55
+      },
+      {
+        "word": "作业",
+        "targetPercent": 70
+      },
+      {
+        "word": "教育",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-046",
+    "answer": "厨师",
+    "synonyms": [
+      "炊事员"
+    ],
+    "category": "职业",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "厨房",
+        "targetPercent": 10
+      },
+      {
+        "word": "烹饪",
+        "targetPercent": 10
+      },
+      {
+        "word": "食材",
+        "targetPercent": 25
+      },
+      {
+        "word": "餐馆",
+        "targetPercent": 40
+      },
+      {
+        "word": "锅铲",
+        "targetPercent": 55
+      },
+      {
+        "word": "菜品",
+        "targetPercent": 70
+      },
+      {
+        "word": "后厨",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-047",
+    "answer": "消防员",
+    "synonyms": [
+      "消防队员"
+    ],
+    "category": "职业",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "火灾",
+        "targetPercent": 10
+      },
+      {
+        "word": "救援",
+        "targetPercent": 10
+      },
+      {
+        "word": "消防车",
+        "targetPercent": 25
+      },
+      {
+        "word": "防护服",
+        "targetPercent": 40
+      },
+      {
+        "word": "灭火",
+        "targetPercent": 55
+      },
+      {
+        "word": "警报",
+        "targetPercent": 70
+      },
+      {
+        "word": "安全",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-048",
+    "answer": "程序员",
+    "synonyms": [
+      "软件工程师"
+    ],
+    "category": "职业",
+    "difficulty": "medium",
+    "hints": [
+      {
+        "word": "电脑",
+        "targetPercent": 10
+      },
+      {
+        "word": "代码",
+        "targetPercent": 10
+      },
+      {
+        "word": "软件",
+        "targetPercent": 25
+      },
+      {
+        "word": "键盘",
+        "targetPercent": 40
+      },
+      {
+        "word": "开发",
+        "targetPercent": 55
+      },
+      {
+        "word": "程序",
+        "targetPercent": 70
+      },
+      {
+        "word": "互联网",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-049",
+    "answer": "足球",
+    "synonyms": [
+      "足球运动"
+    ],
+    "category": "娱乐",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "球场",
+        "targetPercent": 10
+      },
+      {
+        "word": "运动",
+        "targetPercent": 10
+      },
+      {
+        "word": "球门",
+        "targetPercent": 25
+      },
+      {
+        "word": "踢球",
+        "targetPercent": 40
+      },
+      {
+        "word": "队员",
+        "targetPercent": 55
+      },
+      {
+        "word": "比赛",
+        "targetPercent": 70
+      },
+      {
+        "word": "草地",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-050",
+    "answer": "电影",
+    "synonyms": [
+      "影片"
+    ],
+    "category": "娱乐",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "影院",
+        "targetPercent": 10
+      },
+      {
+        "word": "屏幕",
+        "targetPercent": 10
+      },
+      {
+        "word": "演员",
+        "targetPercent": 25
+      },
+      {
+        "word": "故事",
+        "targetPercent": 40
+      },
+      {
+        "word": "导演",
+        "targetPercent": 55
+      },
+      {
+        "word": "镜头",
+        "targetPercent": 70
+      },
+      {
+        "word": "观众",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-051",
+    "answer": "音乐",
+    "synonyms": [
+      "乐曲"
+    ],
+    "category": "娱乐",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "声音",
+        "targetPercent": 10
+      },
+      {
+        "word": "旋律",
+        "targetPercent": 10
+      },
+      {
+        "word": "节奏",
+        "targetPercent": 25
+      },
+      {
+        "word": "耳机",
+        "targetPercent": 40
+      },
+      {
+        "word": "歌曲",
+        "targetPercent": 55
+      },
+      {
+        "word": "乐器",
+        "targetPercent": 70
+      },
+      {
+        "word": "演奏",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-052",
+    "answer": "相机",
+    "synonyms": [
+      "照相机"
+    ],
+    "category": "科技",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "拍摄",
+        "targetPercent": 10
+      },
+      {
+        "word": "镜头",
+        "targetPercent": 10
+      },
+      {
+        "word": "照片",
+        "targetPercent": 25
+      },
+      {
+        "word": "成像",
+        "targetPercent": 40
+      },
+      {
+        "word": "快门",
+        "targetPercent": 55
+      },
+      {
+        "word": "摄影",
+        "targetPercent": 70
+      },
+      {
+        "word": "取景",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-053",
+    "answer": "手机",
+    "synonyms": [
+      "智能手机"
+    ],
+    "category": "科技",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "通讯",
+        "targetPercent": 10
+      },
+      {
+        "word": "屏幕",
+        "targetPercent": 10
+      },
+      {
+        "word": "应用",
+        "targetPercent": 25
+      },
+      {
+        "word": "触控",
+        "targetPercent": 40
+      },
+      {
+        "word": "充电",
+        "targetPercent": 55
+      },
+      {
+        "word": "联网",
+        "targetPercent": 70
+      },
+      {
+        "word": "拍照",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  },
+  {
+    "id": "CN-054",
+    "answer": "电脑",
+    "synonyms": [
+      "计算机"
+    ],
+    "category": "科技",
+    "difficulty": "easy",
+    "hints": [
+      {
+        "word": "办公",
+        "targetPercent": 10
+      },
+      {
+        "word": "屏幕",
+        "targetPercent": 10
+      },
+      {
+        "word": "键盘",
+        "targetPercent": 25
+      },
+      {
+        "word": "程序",
+        "targetPercent": 40
+      },
+      {
+        "word": "鼠标",
+        "targetPercent": 55
+      },
+      {
+        "word": "文件",
+        "targetPercent": 70
+      },
+      {
+        "word": "处理器",
+        "targetPercent": 85
+      }
+    ],
+    "targetVector": null,
+    "modelVersion": "text-embedding-v3",
+    "scoringVersion": "cosine-map-v1"
+  }
+]
