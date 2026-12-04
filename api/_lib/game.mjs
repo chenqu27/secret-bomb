@@ -31,17 +31,37 @@ function redisConfig() {
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
+async function upstreamJson(service, url, options, { timeoutMs, retry = false }) {
+  const attempts = retry ? 2 : 1;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+      const payload = await response.json();
+      if (attempt + 1 < attempts && (response.status === 429 || response.status >= 500)) continue;
+      return { response, payload };
+    } catch (error) {
+      if (attempt + 1 < attempts) continue;
+      const causeCode = error?.name === 'TimeoutError' || error?.name === 'AbortError'
+        ? 'TIMEOUT'
+        : String(error?.cause?.code || error?.code || 'NETWORK_ERROR');
+      console.error({ service, causeCode });
+      const label = service === 'redis' ? '游戏状态存储' : 'AI 语义评分服务';
+      throw new Error(`${label}暂时连接失败，请重试`, { cause: error });
+    }
+  }
+}
+
 async function redisCommand(command) {
   const config = redisConfig();
   if (!config) return null;
-  const response = await fetch(config.url, {
+  const { response, payload } = await upstreamJson('redis', config.url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(command),
-  });
+  }, { timeoutMs: 3000, retry: command[0] === 'GET' });
   if (!response.ok) throw new Error(`Redis 状态存储请求失败（${response.status}）`);
-  const result = await response.json();
-  return result.result;
+  if (payload.error) throw new Error('游戏状态存储执行失败，请重试');
+  return payload.result;
 }
 
 async function saveSession(state) {
@@ -131,12 +151,11 @@ async function embeddings(inputs) {
   if (!apiKey) throw new Error('未配置 DASHSCOPE_API_KEY，请在环境变量中配置阿里云百炼 API Key');
   const base = (process.env.DASHSCOPE_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1').replace(/\/$/, '');
   const model = process.env.EMBEDDING_MODEL || 'text-embedding-v3';
-  const response = await fetch(`${base}/embeddings`, {
+  const { response, payload } = await upstreamJson('embedding', `${base}/embeddings`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, input: inputs }),
-  });
-  const payload = await response.json().catch(() => ({}));
+  }, { timeoutMs: 6000, retry: true });
   if (!response.ok) {
     const message = payload?.message || payload?.error?.message || `Embedding 请求失败（${response.status}）`;
     throw new Error(message);
@@ -152,28 +171,34 @@ async function embeddings(inputs) {
 async function getEmbedding(text) {
   const model = process.env.EMBEDDING_MODEL || 'text-embedding-v3';
   const key = `${model}:${text}`;
-  if (!embeddingCache.has(key)) embeddingCache.set(key, (async () => {
-    const cacheKey = `secret-bomb:embedding:${crypto.createHash('sha256').update(key).digest('hex')}`;
-    if (redisConfig()) {
-      const cached = await redisCommand(['GET', cacheKey]);
-      if (cached) return JSON.parse(cached);
-    }
-    if (process.env.VERCEL && !redisConfig()) throw new Error('生产环境必须配置 KV_REST_API_URL 与 KV_REST_API_TOKEN，以共享状态并保护 API 预算');
-    const day = new Date().toISOString().slice(0, 10);
-    if (localDailyEmbeddings.day !== day) localDailyEmbeddings = { day, count: 0 };
-    if (redisConfig()) {
-      const used = Number(await redisCommand(['INCR', `secret-bomb:budget:${day}`]));
-      if (used === 1) await redisCommand(['EXPIRE', `secret-bomb:budget:${day}`, 172800]);
-      const limit = Number(process.env.MAX_EMBEDDING_REQUESTS_DAILY || 10000);
-      if (used > limit) throw new Error('今日 AI 评分额度已用完，请明天再来');
-    } else {
-      localDailyEmbeddings.count += 1;
-      if (localDailyEmbeddings.count > Number(process.env.MAX_EMBEDDING_REQUESTS_DAILY || 10000)) throw new Error('今日 AI 评分额度已用完，请明天再来');
-    }
-    const vector = (await embeddings([text]))[0];
-    if (redisConfig()) await redisCommand(['SET', cacheKey, JSON.stringify(vector), 'EX', 2592000]);
-    return vector;
-  })());
+  if (!embeddingCache.has(key)) {
+    const pending = (async () => {
+        const cacheKey = `secret-bomb:embedding:${crypto.createHash('sha256').update(key).digest('hex')}`;
+        if (redisConfig()) {
+          const cached = await redisCommand(['GET', cacheKey]);
+          if (cached) return JSON.parse(cached);
+        }
+        if (process.env.VERCEL && !redisConfig()) throw new Error('生产环境必须配置 KV_REST_API_URL 与 KV_REST_API_TOKEN，以共享状态并保护 API 预算');
+        const day = new Date().toISOString().slice(0, 10);
+        if (localDailyEmbeddings.day !== day) localDailyEmbeddings = { day, count: 0 };
+        if (redisConfig()) {
+          const used = Number(await redisCommand(['INCR', `secret-bomb:budget:${day}`]));
+          if (used === 1) await redisCommand(['EXPIRE', `secret-bomb:budget:${day}`, 172800]);
+          const limit = Number(process.env.MAX_EMBEDDING_REQUESTS_DAILY || 10000);
+          if (used > limit) throw new Error('今日 AI 评分额度已用完，请明天再来');
+        } else {
+          localDailyEmbeddings.count += 1;
+          if (localDailyEmbeddings.count > Number(process.env.MAX_EMBEDDING_REQUESTS_DAILY || 10000)) throw new Error('今日 AI 评分额度已用完，请明天再来');
+        }
+        const vector = (await embeddings([text]))[0];
+        if (redisConfig()) await redisCommand(['SET', cacheKey, JSON.stringify(vector), 'EX', 2592000]);
+        return vector;
+    })();
+    embeddingCache.set(key, pending);
+    pending.catch(() => {
+      if (embeddingCache.get(key) === pending) embeddingCache.delete(key);
+    });
+  }
   return embeddingCache.get(key);
 }
 
