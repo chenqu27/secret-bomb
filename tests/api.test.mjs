@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { cosineSimilarity, mapCosineToScore, startGame, readGame, makeGuess, debugScore } from '../api/_lib/game.mjs';
 
 function configureNetworkTest(t, model) {
@@ -132,4 +133,27 @@ test('Redis writes are not retried after an uncertain network failure', async (t
   await assert.rejects(startGame(), /游戏状态存储暂时连接失败/);
   assert.equal(writes, 1);
   assert.deepEqual(logs, [{ service: 'redis', causeCode: 'ECONNRESET' }]);
+});
+
+test('embedding requests reach an IPv4-only upstream using the native fetch dispatcher', async (t) => {
+  configureNetworkTest(t, 'test-ipv4-upstream-model');
+  const addresses = [];
+  const server = createServer(async (request, response) => {
+    addresses.push(request.socket.remoteAddress);
+    assert.equal(request.url, '/v1/embeddings');
+    let body = '';
+    for await (const chunk of request) body += chunk;
+    const payload = await embeddingResponse({ body }).json();
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify(payload));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => {
+    server.closeAllConnections();
+    return new Promise((resolve) => server.close(resolve));
+  });
+  process.env.DASHSCOPE_BASE_URL = `http://localhost:${server.address().port}/v1`;
+  const result = await debugScore('测试目标', ['测试词']);
+  assert.deepEqual(addresses, ['127.0.0.1', '127.0.0.1']);
+  assert.equal(result.results[0].rawCosine, 0);
 });

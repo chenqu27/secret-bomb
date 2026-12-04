@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Agent } from 'undici';
 
 const MAX_GUESSES = 6;
 const HINT_LEVELS = [10, 10, 25, 40, 55, 70, 85];
@@ -11,6 +12,7 @@ const DEFAULT_SCORE_RULE = {
   exponent: 0.72,
 };
 const embeddingCache = new Map();
+const embeddingDispatcher = new Agent({ connect: { family: 4, timeout: 5000 } });
 const rateBuckets = new Map();
 const sessions = new Map();
 let localDailyEmbeddings = { day: new Date().toISOString().slice(0, 10), count: 0 };
@@ -44,7 +46,8 @@ async function upstreamJson(service, url, options, { timeoutMs, retry = false })
       const causeCode = error?.name === 'TimeoutError' || error?.name === 'AbortError'
         ? 'TIMEOUT'
         : String(error?.cause?.code || error?.code || 'NETWORK_ERROR');
-      console.error({ service, causeCode });
+      const causeCodes = (error?.cause?.errors || []).map((cause) => cause?.code).filter((code) => typeof code === 'string');
+      console.error({ service, causeCode, ...(causeCodes.length ? { causeCodes } : {}) });
       const label = service === 'redis' ? '游戏状态存储' : 'AI 语义评分服务';
       throw new Error(`${label}暂时连接失败，请重试`, { cause: error });
     }
@@ -153,6 +156,7 @@ async function embeddings(inputs) {
   const model = process.env.EMBEDDING_MODEL || 'text-embedding-v3';
   const { response, payload } = await upstreamJson('embedding', `${base}/embeddings`, {
     method: 'POST',
+    dispatcher: embeddingDispatcher,
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, input: inputs }),
   }, { timeoutMs: 6000, retry: true });
