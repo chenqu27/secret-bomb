@@ -234,7 +234,10 @@ export async function startGame() {
     questionId: question.id,
     answer: question.answer,
     synonyms: question.synonyms || [],
-    hints: (question.hints || []).slice(0, 7).map((hint, index) => ({ word: hint.word, score: Number(hint.score ?? hint.targetPercent ?? HINT_LEVELS[index]), targetPercent: Number(hint.targetPercent ?? HINT_LEVELS[index]), rawCosine: hint.rawCosine })),
+    hints: (question.hints || []).slice(0, 7).map((hint, index) => {
+      const targetPercent = Number(hint.targetPercent ?? HINT_LEVELS[index]);
+      return { word: hint.word, score: targetPercent, targetPercent, rawCosine: hint.rawCosine };
+    }),
     tipCount: 2,
     history: [],
     remainingGuesses: MAX_GUESSES,
@@ -268,6 +271,7 @@ export async function makeGuess(token, rawWord) {
   const result = await scoreWord(question, word);
   const entry = { word, score: result.score, rawCosine: Number(result.cosine.toFixed(6)), exact: result.exact, at: Date.now() };
   state.history.push(entry);
+  const previousTipCount = state.tipCount;
   if (result.exact) state.status = 'won';
   else {
     state.remainingGuesses -= 1;
@@ -282,7 +286,7 @@ export async function makeGuess(token, rawWord) {
     guess: word,
     score: result.score,
     rawCosine: entry.rawCosine,
-    newTip: !result.exact ? state.hints[state.tipCount - 1] || null : null,
+    newTip: !result.exact && state.tipCount > previousTipCount ? state.hints[state.tipCount - 1] || null : null,
     message: result.exact ? '语义锁已解除，拆弹成功！' : state.status === 'lost' ? '引线燃尽了，答案已经揭晓' : '距离答案更近了一步',
   };
 }

@@ -15,6 +15,7 @@ type GameState = {
 type NewGameResponse = Partial<GameState> & { gameId: string; tips: Tip[] }
 type GuessResponse = {
   gameId?: string
+  tips?: Tip[]
   correct: boolean
   score: number
   guess: string
@@ -24,6 +25,7 @@ type GuessResponse = {
   answer?: string
   message?: string
 }
+type GuessResult = Pick<GuessResponse, 'correct' | 'score' | 'status' | 'answer' | 'newTip'> & { word: string }
 
 const MAX_GUESSES = 6
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
@@ -50,13 +52,17 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [failedGuess, setFailedGuess] = useState('')
   const [notice, setNotice] = useState('')
   const [shake, setShake] = useState(false)
+  const [guessResult, setGuessResult] = useState<GuessResult | null>(null)
 
   const startGame = useCallback(async () => {
     setLoading(true)
     setError('')
+    setFailedGuess('')
     setNotice('')
+    setGuessResult(null)
     setInput('')
     try {
       const payload = await request<NewGameResponse>('/api/game/new', { method: 'POST' })
@@ -78,18 +84,8 @@ function App() {
 
   useEffect(() => { void startGame() }, [startGame])
 
-  const submitGuess = async (event: FormEvent) => {
-    event.preventDefault()
-    const guess = input.trim()
+  const submitGuessValue = async (guess: string) => {
     if (!game || game.status !== 'playing' || submitting) return
-    if (!guess) {
-      setNotice('先输入一个词，再试着拆弹吧')
-      return
-    }
-    if (game.history.some((item) => item.word === guess)) {
-      setNotice('这个词已经猜过啦，换个角度想想？')
-      return
-    }
     setSubmitting(true)
     setError('')
     setNotice('')
@@ -101,23 +97,45 @@ function App() {
       setGame((current) => current ? {
         ...current,
         gameId: payload.gameId || current.gameId,
-        tips: payload.newTip ? [...current.tips, { ...payload.newTip, score: Math.round(payload.newTip.score) }] : current.tips,
+        tips: normalizeTips(payload.tips ?? (payload.newTip ? [...current.tips, payload.newTip] : current.tips)),
         history: [...current.history, { word: payload.guess || guess, score: Math.round(payload.score), correct: payload.correct }],
         remainingGuesses: payload.remainingGuesses,
         status: payload.status,
         answer: payload.answer,
       } : current)
+      setFailedGuess('')
       setInput('')
-      if (payload.correct) setNotice('语义锁已解除，拆弹成功！')
-      else if (payload.status === 'lost') setNotice('引线燃尽了，答案已经揭晓')
-      else setNotice(payload.message || '距离答案更近了一步')
+      setGuessResult({
+        word: payload.guess || guess,
+        correct: payload.correct,
+        score: Math.round(payload.score),
+        status: payload.status,
+        answer: payload.answer,
+        newTip: payload.newTip,
+      })
       setShake(true)
       window.setTimeout(() => setShake(false), 520)
     } catch (err) {
+      setFailedGuess(guess)
       setError(err instanceof Error ? err.message : '计算失败，请重试')
     } finally {
       setSubmitting(false)
     }
+  }
+
+  const submitGuess = (event: FormEvent) => {
+    event.preventDefault()
+    const guess = input.trim()
+    if (!game || game.status !== 'playing' || submitting) return
+    if (!guess) {
+      setNotice('先输入一个词，再试着拆弹吧')
+      return
+    }
+    if (game.history.some((item) => item.word === guess)) {
+      setNotice('这个词已经猜过啦，换个角度想想？')
+      return
+    }
+    void submitGuessValue(guess)
   }
 
   const used = MAX_GUESSES - (game?.remainingGuesses ?? MAX_GUESSES)
@@ -135,8 +153,22 @@ function App() {
         <div className="round-pill"><span className="live-dot" />单人挑战</div>
       </header>
 
-      {error && <div className="toast error-toast" role="alert"><span>⚠</span>{error}<button onClick={() => void startGame()}>重试</button></div>}
+      {error && <div className="toast error-toast" role="alert"><span>⚠</span>{error}<button onClick={() => failedGuess ? void submitGuessValue(failedGuess) : void startGame()} disabled={submitting}>重试</button>{failedGuess && <button onClick={() => void startGame()} disabled={submitting}>开始新游戏</button>}</div>}
       {notice && !error && <div className="toast notice-toast" role="status">{notice}</div>}
+
+      {guessResult && <div className="score-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setGuessResult(null) }}>
+        <section className={`score-modal ${guessResult.correct ? 'score-modal-correct' : ''}`} role="dialog" aria-modal="true" aria-labelledby="score-modal-title" aria-describedby="score-modal-description" onKeyDown={(event) => { if (event.key === 'Escape') setGuessResult(null) }}>
+          <span className="score-modal-mark" aria-hidden="true">{guessResult.correct ? '✓' : '↗'}</span>
+          <p className="section-kicker">AI 语义评分</p>
+          <h2 id="score-modal-title">{guessResult.word}</h2>
+          <div className="score-modal-value">{guessResult.score}<span>%</span></div>
+          <div className="score-modal-track" role="meter" aria-label="猜词相关度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={guessResult.score}><span style={{ width: `${guessResult.score}%` }} /></div>
+          <p id="score-modal-description" className="score-modal-description">
+            {guessResult.correct ? '猜中了隐藏词，拆弹成功！' : guessResult.status === 'lost' ? `机会用尽，正确答案是「${guessResult.answer || '未知'}」。` : guessResult.newTip ? `还没猜中，已解锁新提示「${guessResult.newTip.word}」。` : '还没猜中，继续根据已解锁的提示推理。'}
+          </p>
+          <button className="score-modal-action" autoFocus onClick={() => setGuessResult(null)}>{guessResult.status === 'playing' ? '继续猜词' : '查看本局结果'}</button>
+        </section>
+      </div>}
 
       <section className="hero">
         <div className="hero-copy">
@@ -170,7 +202,7 @@ function App() {
 
         <section className="panel guesses-panel">
           <div className="panel-heading"><div><span className="section-kicker">你的推理记录</span><h2>猜测回放</h2></div>{game?.history.length ? <span className="latest-score">最近 {latestScore}%</span> : null}</div>
-          {game?.history.length ? <div className="history-list">{game.history.map((item, index) => <div className={`history-row ${item.correct ? 'correct-row' : ''}`} key={`${item.word}-${index}`}><span className="history-number">{index + 1}</span><span className="history-word">{item.word}</span><span className="history-score">{item.correct ? 'MATCH' : `${item.score}%`}</span></div>)}</div> : <div className="empty-history"><span>⌁</span><p>你的每次猜测都会<br />在这里留下轨迹</p></div>}
+          {game?.history.length ? <div className="history-list">{game.history.map((item, index) => <div className={`history-row ${item.correct ? 'correct-row' : ''}`} key={`${item.word}-${index}`}><span className="history-number">{index + 1}</span><span className="history-word">{item.word}</span><span className="history-score">{item.score}%</span>{item.correct && <span className="history-result">命中</span>}</div>)}</div> : <div className="empty-history"><span>⌁</span><p>你的每次猜测都会<br />在这里留下轨迹</p></div>}
         </section>
       </div>
 

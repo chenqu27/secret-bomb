@@ -46,10 +46,30 @@ test('game state is sealed and only reveals two initial hints', async () => {
   const game = await startGame();
   assert.ok(game.gameId);
   assert.equal(game.tips.length, 2);
+  assert.deepEqual(game.tips.map((tip) => tip.score), [10, 10]);
   assert.equal(game.history.length, 0);
   const internal = await readGame(game.gameId);
   assert.ok(internal);
   assert.equal(internal.hints.length, 7);
+});
+
+test('an incorrect guess unlocks exactly one higher-level hint', async (t) => {
+  configureNetworkTest(t, 'test-progressive-hints-model');
+  t.mock.method(globalThis, 'fetch', async (_url, options) => embeddingResponse(options));
+  const game = await startGame();
+  const internal = await readGame(game.gameId);
+  const result = await makeGuess(game.gameId, `${internal.answer}的猜测`);
+  assert.equal(result.correct, false);
+  assert.equal(result.tips.length, 3);
+  assert.equal(result.tips.at(-1).score, 25);
+  assert.equal(result.newTip.score, 25);
+  let finalResult = result;
+  for (let attempt = 1; attempt < 6; attempt += 1) {
+    finalResult = await makeGuess(finalResult.gameId, `${internal.answer}的猜测${attempt}`);
+  }
+  assert.equal(finalResult.status, 'lost');
+  assert.equal(finalResult.tips.length, 7);
+  assert.equal(finalResult.newTip, null);
 });
 
 test('empty and repeated guesses do not consume attempts', async () => {
