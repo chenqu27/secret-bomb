@@ -47,7 +47,8 @@ async function upstreamJson(service, url, options, { timeoutMs, retry = false })
         ? 'TIMEOUT'
         : String(error?.cause?.code || error?.code || 'NETWORK_ERROR');
       const causeCodes = (error?.cause?.errors || []).map((cause) => cause?.code).filter((code) => typeof code === 'string');
-      console.error({ service, causeCode, ...(causeCodes.length ? { causeCodes } : {}) });
+      const causeMessage = error?.cause?.message;
+      console.error({ service, causeCode, ...(causeCodes.length ? { causeCodes } : {}), ...(causeMessage ? { causeMessage: String(causeMessage).slice(0, 500) } : {}) });
       const label = service === 'redis' ? '游戏状态存储' : 'AI 语义评分服务';
       throw new Error(`${label}暂时连接失败，请重试`, { cause: error });
     }
