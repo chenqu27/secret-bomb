@@ -1,5 +1,5 @@
 {
-  "regions": ["hkg1"],
+  "regions": ["sin1"],
   "functions": {
     "api/**/*.mjs": { "maxDuration": 30 }
   },
